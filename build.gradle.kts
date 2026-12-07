@@ -35,7 +35,7 @@ dependencies {
 
     runtimeOnly("com.gradle:common-custom-user-data-gradle-plugin:2.8.0")
     runtimeOnly(
-        "gradle.plugin.com.google.cloud.artifactregistry:artifactregistry-gradle-plugin:2.2.2"
+        "gradle.plugin.com.google.cloud.artifactregistry:artifactregistry-gradle-plugin:2.2.2",
     )
     runtimeOnly("io.freefair.gradle:maven-plugin:9.8.3") // for POM validation
     runtimeOnly("org.gradlex:reproducible-builds:1.1")
@@ -65,9 +65,9 @@ gradlePlugin {
                 .orElse(
                     provider {
                         throw RuntimeException(
-                            "File not found ${descriptionFile.asFile.absolutePath}"
+                            "File not found ${descriptionFile.asFile.absolutePath}",
                         )
-                    }
+                    },
                 )
                 .get()
                 .trim()
@@ -99,7 +99,7 @@ tasks.wrapper {
                 .replace(
                     Regex("minGradleVersion = \".+\""),
                     "minGradleVersion = \"${GradleVersion.current().version}\"",
-                )
+                ),
         )
     }
 }
