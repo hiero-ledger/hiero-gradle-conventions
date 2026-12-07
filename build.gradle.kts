@@ -20,7 +20,7 @@ dependencies {
 
     implementation("com.adarshr:gradle-test-logger-plugin:4.0.0")
     implementation("com.autonomousapps:dependency-analysis-gradle-plugin:3.20.4")
-    implementation("com.diffplug.spotless:spotless-plugin-gradle:8.10.4")
+    implementation("com.diffplug.spotless:spotless-plugin-gradle:8.12.0")
     implementation("com.github.node-gradle:gradle-node-plugin:7.1.0") // install NPM for prettier
     implementation("com.google.protobuf:protobuf-gradle-plugin:0.10.1")
     implementation("com.gradle.publish:plugin-publish-plugin:2.2.1")
@@ -35,7 +35,7 @@ dependencies {
 
     runtimeOnly("com.gradle:common-custom-user-data-gradle-plugin:2.8.0")
     runtimeOnly(
-        "gradle.plugin.com.google.cloud.artifactregistry:artifactregistry-gradle-plugin:2.2.2"
+        "gradle.plugin.com.google.cloud.artifactregistry:artifactregistry-gradle-plugin:2.2.2",
     )
     runtimeOnly("io.freefair.gradle:maven-plugin:9.8.3") // for POM validation
     runtimeOnly("org.gradlex:reproducible-builds:1.1")
@@ -65,9 +65,9 @@ gradlePlugin {
                 .orElse(
                     provider {
                         throw RuntimeException(
-                            "File not found ${descriptionFile.asFile.absolutePath}"
+                            "File not found ${descriptionFile.asFile.absolutePath}",
                         )
-                    }
+                    },
                 )
                 .get()
                 .trim()
@@ -99,7 +99,7 @@ tasks.wrapper {
                 .replace(
                     Regex("minGradleVersion = \".+\""),
                     "minGradleVersion = \"${GradleVersion.current().version}\"",
-                )
+                ),
         )
     }
 }

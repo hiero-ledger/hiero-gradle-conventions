@@ -11,7 +11,10 @@ configurations.implementation {
         // contain Java Modules.
         if (isEmpty()) {
             javaModuleDependencies.allLocalModules().forEach { localModule ->
-                project.dependencies.add("implementation", project.project(localModule.projectPath))
+                project.dependencies.add(
+                    "implementation",
+                    project.dependencies.project(localModule.projectPath),
+                )
             }
         }
     }
