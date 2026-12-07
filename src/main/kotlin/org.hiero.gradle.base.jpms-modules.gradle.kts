@@ -336,7 +336,7 @@ extraJavaModuleInfo {
         requires("java.logging")
     }
     module("io.github.json-snapshot:json-snapshot", "json.snapshot")
-    module("org.awaitility:awaitility", "awaitility") {
+    module("org.awaitility:awaitility", "org.awaitility") {
         exportAllPackages()
         requireAllDefinedDependencies()
         requires("java.management")
