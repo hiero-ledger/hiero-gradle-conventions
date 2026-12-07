@@ -24,7 +24,7 @@ class QualityGateTest {
                 # SPDX-License-Identifier: Apache-2.0
                 name: Flow 1
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
         assertThat(flow2)
             .hasContent(
@@ -32,7 +32,7 @@ class QualityGateTest {
                 # SPDX-License-Identifier: Apache-2.0
                 name: Flow 2
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
         assertThat(bot)
             .hasContent(
@@ -40,7 +40,7 @@ class QualityGateTest {
                 # SPDX-License-Identifier: Apache-2.0
                 updates:
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
         assertThat(txtFile).hasContent("name: Flow 3    ") // unchanged
 
@@ -58,7 +58,7 @@ class QualityGateTest {
                 api("org.apache.commons:commons-lang3:3.14.0") { because("org.apache.commons.lang3") }
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
         p.javaSourceFile(
             """
@@ -68,7 +68,7 @@ class QualityGateTest {
                 private org.apache.commons.lang3.CharUtils cu;
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
         p.file("product/module-a/src/main/java/org/hiero/product/module/b/ClassB.java")
             .writeText(
@@ -76,7 +76,7 @@ class QualityGateTest {
                 package org.hiero.product.module.b;
                 public class ClassB extends com.fasterxml.jackson.databind.ObjectMapper { }
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
         val moduleInfo =
@@ -143,7 +143,7 @@ class QualityGateTest {
                             org.hiero.product.module.b.ClassB;
                 }
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
         assertThat(packageInfoA)
             .hasContent(
@@ -151,7 +151,7 @@ class QualityGateTest {
                 // SPDX-License-Identifier: Apache-2.0
                 package org.hiero.product.module.a;
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
         assertThat(packageInfoB)
             .hasContent(
@@ -160,7 +160,7 @@ class QualityGateTest {
                 /** some comment */
                 package org.hiero.product.module.b;
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
         assertThat(packageInfoC)
             .hasContent(
@@ -169,10 +169,10 @@ class QualityGateTest {
                 @Deprecated
                 package org.hiero.product.module.c;
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
-        assertThat(result.task(":qualityGate")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
+        assertThat(result.task(":qualityGate")?.outcome).isEqualTo(TaskOutcome.UP_TO_DATE)
 
         // make sure 'qualityCheck' passes after formatting
         p.qualityCheck()
@@ -191,7 +191,7 @@ class QualityGateTest {
                 # SPDX-License-Identifier: Apache-2.0
                 foo=bar
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
         assertThat(result.task(":qualityGate")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
@@ -237,7 +237,7 @@ class QualityGateTest {
                 | One | `abc` |
                 | Two | `def` |
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
         assertThat(result.task(":qualityGate")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
@@ -255,7 +255,7 @@ class QualityGateTest {
                     requires transitive java.compiler; // javax.annotation.processing.Generated
                 }
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
         val result = p.run("spotlessApply")
@@ -269,9 +269,10 @@ class QualityGateTest {
                     requires transitive javax.inject;
                 }
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
-        assertThat(result.task(":spotlessApply")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
+        assertThat(result.task(":module-a:spotlessJavaInfoFiles")?.outcome)
+            .isEqualTo(TaskOutcome.SUCCESS)
     }
 
     @Test
@@ -289,7 +290,7 @@ class QualityGateTest {
                     requires("org.hiero.consensus.node.app")
                 }
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
         val result = p.run("spotlessApply")
@@ -307,9 +308,10 @@ class QualityGateTest {
                     requiresStatic("org.hiero.gradle.check.spotless")
                 }
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
-        assertThat(result.task(":spotlessApply")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
+        assertThat(result.task(":module-a:spotlessJavaInfoFiles")?.outcome)
+            .isEqualTo(TaskOutcome.SUCCESS)
     }
 
     @Test
@@ -322,7 +324,7 @@ class QualityGateTest {
                         id("org.hiero.gradle.feature.rust") 
                         }
             """
-                .trimIndent()
+                .trimIndent(),
         )
 
         val rustLib = p.file("product/module-a/src/main/rust/lib.rs", "pub fn public_api() {}")
@@ -336,9 +338,9 @@ class QualityGateTest {
 
                 pub fn public_api() {}
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
 
-        assertThat(result.task(":spotlessApply")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
+        assertThat(result.task(":module-a:spotlessRust")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
     }
 }
