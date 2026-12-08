@@ -62,7 +62,7 @@ jobs:
 
       - name: Publish JUnit Test Report
         uses: step-security/publish-unit-test-result-action@8cf946dca1a299ebf36dff640273fda13717050a # v2.24.0
-        if: ${{ github.actor != 'dependabot[bot]' }}
+        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' }}
         with:
           check_name: JUnit Test Report
           time_unit: seconds
