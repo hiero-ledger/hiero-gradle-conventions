@@ -395,7 +395,6 @@ extraJavaModuleInfo {
         requires("java.management")
         requires("jdk.unsupported")
     }
-    module("org.openjdk.jmh:jmh-core", "jmh.core")
     module("org.openjdk.jmh:jmh-generator-annprocess", "jmh.generator.annprocess")
     module("org.openjdk.jmh:jmh-generator-asm", "jmh.generator.asm")
     module("org.openjdk.jmh:jmh-generator-bytecode", "jmh.generator.bytecode")

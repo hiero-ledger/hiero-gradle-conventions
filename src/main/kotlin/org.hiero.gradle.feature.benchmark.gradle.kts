@@ -4,6 +4,7 @@ import org.gradlex.javamodule.packaging.tasks.FatModuleJar
 
 plugins {
     id("java")
+    id("org.hiero.gradle.base.jpms-modules")
     id("me.champeau.jmh")
     id("org.gradlex.java-module-packaging")
 }

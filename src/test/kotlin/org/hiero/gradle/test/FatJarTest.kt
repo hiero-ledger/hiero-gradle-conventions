@@ -96,8 +96,8 @@ class FatJarTest {
             application {
                 mainClass = "org.hiero.product.module.a.ModuleA"
             }
-            // unzip result of fatModuleJar for assertions in test
-            tasks.register<Copy>("unzipfatModuleJar") {
+            // unzip result of unzipFatModuleJar for assertions in test
+            tasks.register<Copy>("unzipFatModuleJar") {
                 from(zipTree(tasks.fatModuleJar.flatMap { it.archiveFile }))
                 into(layout.buildDirectory.dir("fatJarContent"))
             }

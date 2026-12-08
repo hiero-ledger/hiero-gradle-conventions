@@ -83,7 +83,7 @@ class BenchmarkTest {
             application {
                 mainClass = "org.hiero.product.module.a.ModuleA"
             }
-            // unzip result of shadowJar for assertions in test
+            // unzip result of jmhFatModuleJar for assertions in test
             tasks.register<Copy>("unzipJmhJar") {
                 from(zipTree(tasks.jmhFatModuleJar.flatMap { it.archiveFile }))
                 into(layout.buildDirectory.dir("jmhContent"))
