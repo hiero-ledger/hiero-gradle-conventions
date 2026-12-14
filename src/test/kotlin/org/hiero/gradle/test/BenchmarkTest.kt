@@ -24,7 +24,16 @@ class BenchmarkTest {
                 iterations = 1
             }
             """
-                .trimIndent()
+                .trimIndent(),
+        )
+        p.file(
+            "product/module-a/src/jmh/java/module-info.java",
+            """
+            open module org.hiero.product.jmh {
+                requires jmh.core;
+            }
+            """
+                .trimIndent(),
         )
         p.file(
             "product/module-a/src/jmh/java/org/hiero/product/SampleBenchmark.java",
@@ -56,6 +65,19 @@ class BenchmarkTest {
     }
 
     @Test
+    fun `can run jmh fat jar directly`() {
+        p.run("jmhJarWithMergedServiceFiles")
+        val fatJar = p.file("product/module-a/build/libs/module-a-jmh-merged.jar")
+        val javaCmd = "${System.getProperty("java.home")}/bin/java"
+        val process =
+            ProcessBuilder(javaCmd, "-jar", fatJar.absolutePath, "-w", "0", "-i", "1", "-f", "1")
+                .inheritIO()
+                .start()
+        process.waitFor()
+        assertThat(process.exitValue()).isEqualTo(0)
+    }
+
+    @Test
     fun `service files in jmh jar are merged`() {
         p.dependencyVersionsFile(
             """
@@ -64,7 +86,7 @@ class BenchmarkTest {
                 api("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.20.0")
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
         p.moduleInfoFile(
             """
@@ -73,7 +95,7 @@ class BenchmarkTest {
                 requires com.fasterxml.jackson.dataformat.yaml;
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
         p.moduleBuildFile(
             """
@@ -90,7 +112,7 @@ class BenchmarkTest {
                 into(layout.buildDirectory.dir("jmhContent"))
             }
             """
-                .trimIndent()
+                .trimIndent(),
         )
 
         val result = p.run(":module-a:unzipJmhJar")
@@ -98,15 +120,15 @@ class BenchmarkTest {
             .isEqualTo(TaskOutcome.SUCCESS)
         assertThat(
                 p.file(
-                    "product/module-a/build/jmhContent/META-INF/services/com.fasterxml.jackson.core.JsonFactory"
-                )
+                    "product/module-a/build/jmhContent/META-INF/services/com.fasterxml.jackson.core.JsonFactory",
+                ),
             )
             .hasContent(
                 """
                 com.fasterxml.jackson.dataformat.yaml.YAMLFactory
                 com.fasterxml.jackson.core.JsonFactory
                 """
-                    .trimIndent()
+                    .trimIndent(),
             )
     }
 }
