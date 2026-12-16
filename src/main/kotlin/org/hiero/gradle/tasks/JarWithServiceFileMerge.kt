@@ -20,8 +20,7 @@ abstract class JarWithServiceFileMerge : Jar() {
     override fun copy() {
         // For entries for which duplications is expected, add only the first (and EXCLUDE others)
         filesMatching("*") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
-        filesMatching("META-INF/*") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
-        filesMatching("META-INF/helidon/*") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+        filesMatching("META-INF/**") { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
         exclude(
             "META-INF/*.DSA",
             "META-INF/*.RSA",
