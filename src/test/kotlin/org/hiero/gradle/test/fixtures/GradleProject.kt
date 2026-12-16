@@ -12,7 +12,7 @@ import org.gradle.testkit.runner.GradleRunner
  * expected to exist in our setup.
  */
 class GradleProject(
-    private val projectDir: File = File("build/test-projects/${UUID.randomUUID()}")
+    private val projectDir: File = File("build/test-projects/${UUID.randomUUID()}"),
 ) {
 
     val problemsReport = file("build/reports/problems/problems-report.html")
@@ -44,7 +44,7 @@ class GradleProject(
             # org.gradle.caching=true
 
             """
-                .trimIndent()
+                .trimIndent(),
         )
         settingsFile(
             """
@@ -56,16 +56,16 @@ class GradleProject(
 
             buildCache.remote<HttpBuildCache> { isEnabled = false }
             """
-                .trimIndent()
+                .trimIndent(),
         )
         versionFile.writeText("1.0")
         toolchainVersionsFile.writeText(
             """
             # SPDX-License-Identifier: Apache-2.0
-            jdk=17.0.16
+            jdk=17.0.21.1
 
             """
-                .trimIndent()
+                .trimIndent(),
         )
         descriptionTxt.writeText("A module to test hiero-gradle-conventions")
         moduleInfoFile("module org.hiero.product.module.a {}")
@@ -75,7 +75,7 @@ class GradleProject(
 
             class ModuleA {}
             """
-                .trimIndent()
+                .trimIndent(),
         )
 
         return this
@@ -108,13 +108,15 @@ class GradleProject(
 
     fun javaSourceFile(content: String) = javaSourceFile.also { it.writeFormatted(content) }
 
-    fun dependencyVersionsFile(content: String) =
-        dependencyVersions.also { it.writeFormatted(content) }
+    fun dependencyVersionsFile(content: String) = dependencyVersions.also {
+        it.writeFormatted(content)
+    }
 
     fun aggregationBuildFile(content: String) = aggregation.also { it.writeFormatted(content) }
 
-    fun toolchainVersionsFile(content: String) =
-        toolchainVersionsFile.also { it.writeText(content) }
+    fun toolchainVersionsFile(content: String) = toolchainVersionsFile.also {
+        it.writeText(content)
+    }
 
     fun file(path: String, content: String? = null) =
         File(projectDir, path).also {
