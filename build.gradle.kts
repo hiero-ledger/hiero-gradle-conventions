@@ -16,7 +16,6 @@ dependencies {
     implementation(platform("org.jetbrains.kotlin:kotlin-bom:${embeddedKotlinVersion}"))
 
     api("com.diffplug.spotless:spotless-lib")
-    api("com.gradleup.shadow:shadow-gradle-plugin:9.1.0")
 
     implementation("com.adarshr:gradle-test-logger-plugin:4.0.0")
     implementation("com.autonomousapps:dependency-analysis-gradle-plugin:3.21.0")
@@ -38,6 +37,7 @@ dependencies {
         "gradle.plugin.com.google.cloud.artifactregistry:artifactregistry-gradle-plugin:2.2.2",
     )
     runtimeOnly("io.freefair.gradle:maven-plugin:9.8.3") // for POM validation
+    runtimeOnly("org.gradlex:java-module-packaging:1.3.1")
     runtimeOnly("org.gradlex:reproducible-builds:1.1")
 
     testImplementation("org.assertj:assertj-core:3.27.7")

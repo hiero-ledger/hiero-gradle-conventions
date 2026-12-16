@@ -45,5 +45,10 @@ afterEvaluate {
         if (name in listOf("resolveMainClassName", "resolveTestMainClassName")) {
             group = null
         }
+
+        // fix misconfigured groups set to empty string by 3rd party plugins
+        if (group?.isBlank() == true) {
+            group = null
+        }
     }
 }
